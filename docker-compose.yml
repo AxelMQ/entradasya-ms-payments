@@ -1,0 +1,24 @@
+services:
+  ms-payments:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: entradasya-ms-payments
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: 8004
+      DATABASE_URL: ${DATABASE_URL:-postgres://${DB_USER_PAYMENTS:-payments_user}:${DB_PASS_PAYMENTS:-change_me_payments_pass}@${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME_PAYMENTS:-payments_db}?sslmode=disable}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change_me_internal_token}
+    ports:
+      - "8004:8004"
+    networks:
+      - entradasya-network
+
+networks:
+  entradasya-network:
+    external: true
